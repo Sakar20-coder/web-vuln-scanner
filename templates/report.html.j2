@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>WVS Report – {{ summary.target }}</title>
+  <style>
+    body{font-family: system-ui, sans-serif; padding: 24px;}
+    .chip{display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px}
+    .High{background:#ffe2e2}
+    .Medium{background:#fff0cc}
+    .Low{background:#e7f5ff}
+    .card{border:1px solid #eee; padding:16px; border-radius:12px; margin:12px 0}
+    h1,h2{margin:0 0 8px}
+  </style>
+</head>
+<body>
+  <h1>WVS Report</h1>
+  <p><strong>Target:</strong> {{ summary.target }} | <strong>Status:</strong> {{ summary.status }}</p>
+  <p><strong>Findings:</strong> {{ summary.total_findings }} (High {{ summary.by_severity.High }}, Medium {{ summary.by_severity.Medium }}, Low {{ summary.by_severity.Low }})</p>
+
+  {% for f in findings %}
+    <div class="card">
+      <h2>{{ f.id }} <span class="chip {{ f.severity }}">{{ f.severity }}</span></h2>
+      <p>{{ f.message }}</p>
+      {% if f.path %}<p><strong>Path:</strong> {{ f.path }}</p>{% endif %}
+      {% if f.evidence %}<pre>{{ f.evidence | tojson(indent=2) }}</pre>{% endif %}
+      <p><strong>Remediation:</strong> {{ f.remediation }}</p>
+    </div>
+  {% endfor %}
+</body>
+</html>

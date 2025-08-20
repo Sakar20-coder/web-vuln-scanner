@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>WVS Report – https://facebook.com</title>
+  <style>
+    body{font-family: system-ui, sans-serif; padding: 24px;}
+    .chip{display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px}
+    .High{background:#ffe2e2}
+    .Medium{background:#fff0cc}
+    .Low{background:#e7f5ff}
+    .card{border:1px solid #eee; padding:16px; border-radius:12px; margin:12px 0}
+    h1,h2{margin:0 0 8px}
+  </style>
+</head>
+<body>
+  <h1>WVS Report</h1>
+  <p><strong>Target:</strong> https://facebook.com | <strong>Status:</strong> 200</p>
+  <p><strong>Findings:</strong> 7 (High 3, Medium 2, Low 2)</p>
+
+  
+    <div class="card">
+      <h2>CSP_MISSING <span class="chip High">High</span></h2>
+      <p>Missing Content-Security-Policy.</p>
+      
+      
+      <p><strong>Remediation:</strong> Define a CSP to restrict sources (script-src 'self'; object-src 'none').</p>
+    </div>
+  
+    <div class="card">
+      <h2>SENSITIVE_PATH <span class="chip High">High</span></h2>
+      <p>Sensitive path accessible: /.git/.</p>
+      <p><strong>Path:</strong> /.git/</p>
+      
+      <p><strong>Remediation:</strong> Block via server rules; never expose VCS/secret files.</p>
+    </div>
+  
+    <div class="card">
+      <h2>SENSITIVE_PATH <span class="chip High">High</span></h2>
+      <p>Sensitive path accessible: /.env.</p>
+      <p><strong>Path:</strong> /.env</p>
+      
+      <p><strong>Remediation:</strong> Block via server rules; never expose VCS/secret files.</p>
+    </div>
+  
+    <div class="card">
+      <h2>HSTS_MISSING <span class="chip Medium">Medium</span></h2>
+      <p>Missing HSTS.</p>
+      
+      
+      <p><strong>Remediation:</strong> Add Strict-Transport-Security: max-age=15552000; includeSubDomains; preload.</p>
+    </div>
+  
+    <div class="card">
+      <h2>XFO_MISSING <span class="chip Medium">Medium</span></h2>
+      <p>Missing X-Frame-Options (or frame-ancestors in CSP).</p>
+      
+      
+      <p><strong>Remediation:</strong> Set X-Frame-Options: DENY or use CSP frame-ancestors.</p>
+    </div>
+  
+    <div class="card">
+      <h2>XCTO_MISSING <span class="chip Low">Low</span></h2>
+      <p>Missing X-Content-Type-Options.</p>
+      
+      
+      <p><strong>Remediation:</strong> Set X-Content-Type-Options: nosniff.</p>
+    </div>
+  
+    <div class="card">
+      <h2>ROBOTS_EXPOSE <span class="chip Low">Low</span></h2>
+      <p>robots.txt reveals potentially sensitive paths.</p>
+      
+      <pre>[
+  "/",
+  "/",
+  "/",
+  "/",
+  "/",
+  "/",
+  "/",
+  "/",
+  "/",
+  "/"
+]</pre>
+      <p><strong>Remediation:</strong> Avoid listing sensitive admin/backup paths; rely on auth, not obscurity.</p>
+    </div>
+  
+</body>
+</html>

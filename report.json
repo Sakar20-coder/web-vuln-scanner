@@ -1,0 +1,71 @@
+{
+  "summary": {
+    "target": "https://facebook.com",
+    "status": 200,
+    "header_count": 25,
+    "total_findings": 7,
+    "by_severity": {
+      "High": 3,
+      "Medium": 2,
+      "Low": 2
+    }
+  },
+  "findings": [
+    {
+      "id": "CSP_MISSING",
+      "severity": "High",
+      "message": "Missing Content-Security-Policy.",
+      "remediation": "Define a CSP to restrict sources (script-src 'self'; object-src 'none')."
+    },
+    {
+      "id": "SENSITIVE_PATH",
+      "severity": "High",
+      "path": "/.git/",
+      "message": "Sensitive path accessible: /.git/.",
+      "remediation": "Block via server rules; never expose VCS/secret files."
+    },
+    {
+      "id": "SENSITIVE_PATH",
+      "severity": "High",
+      "path": "/.env",
+      "message": "Sensitive path accessible: /.env.",
+      "remediation": "Block via server rules; never expose VCS/secret files."
+    },
+    {
+      "id": "HSTS_MISSING",
+      "severity": "Medium",
+      "message": "Missing HSTS.",
+      "remediation": "Add Strict-Transport-Security: max-age=15552000; includeSubDomains; preload."
+    },
+    {
+      "id": "XFO_MISSING",
+      "severity": "Medium",
+      "message": "Missing X-Frame-Options (or frame-ancestors in CSP).",
+      "remediation": "Set X-Frame-Options: DENY or use CSP frame-ancestors."
+    },
+    {
+      "id": "XCTO_MISSING",
+      "severity": "Low",
+      "message": "Missing X-Content-Type-Options.",
+      "remediation": "Set X-Content-Type-Options: nosniff."
+    },
+    {
+      "id": "ROBOTS_EXPOSE",
+      "severity": "Low",
+      "message": "robots.txt reveals potentially sensitive paths.",
+      "evidence": [
+        "/",
+        "/",
+        "/",
+        "/",
+        "/",
+        "/",
+        "/",
+        "/",
+        "/",
+        "/"
+      ],
+      "remediation": "Avoid listing sensitive admin/backup paths; rely on auth, not obscurity."
+    }
+  ]
+}
